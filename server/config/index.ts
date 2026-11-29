@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import type { AuthConfig, AuthProvider } from '#shared/types/auth'
 import type { ModuleDefinition } from '#shared/types/rbac'
+import { durationSeconds, refreshTokenMaxAge } from '#shared/utils/session'
 
 export interface AppConfig {
   auth: AuthConfig
@@ -203,8 +204,8 @@ export function loadConfig(): AppConfig {
       get refreshTokenSecret() {
         return readEnv('AUTH_REFRESH_TOKEN_SECRET')
       },
-      accessTokenExpiry: parseInt(readEnv('AUTH_ACCESS_TOKEN_EXPIRY', '900')),
-      refreshTokenExpiry: parseInt(readEnv('AUTH_REFRESH_TOKEN_EXPIRY', '604800'))
+      accessTokenExpiry: durationSeconds(readEnv('AUTH_ACCESS_TOKEN_EXPIRY', '900'), 900),
+      refreshTokenExpiry: refreshTokenMaxAge(readEnv('AUTH_REFRESH_TOKEN_EXPIRY', '7d'))
     },
     hub: {
       url: readEnv('NUXT_PUBLIC_HUB_URL', 'http://localhost:4000'),

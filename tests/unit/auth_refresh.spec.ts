@@ -100,6 +100,9 @@ function harness(initialCookies: Record<string, string> = {}) {
     // identity is a pure helper with its own spec, so a stub keeps this harness
     // focused on refresh behavior.
     require: (id: string) => {
+      if (/utils\/session$/.test(id)) {
+        return { REFRESH_TOKEN_FALLBACK_MAX_AGE: 7 * 24 * 60 * 60 }
+      }
       assert.match(id, /deviceIdentity$/, `unexpected runtime require ${id}`)
       return { browserDeviceInfo: () => ({ deviceId: 'test-device', identityKind: 'browser-profile', deviceType: 'web', platform: 'web' }) }
     },
