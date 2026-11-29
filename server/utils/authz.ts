@@ -1,4 +1,5 @@
 import type { H3Event } from 'h3'
+import { isRootClaims as isRootGrant } from '@tuanmjnh/tm-core'
 
 /**
  * Claims as they arrive from TM Hub. Hub tokens carry `roles: string[]` and
@@ -24,10 +25,7 @@ export interface RootClaims {
 }
 
 export function isRootClaims(auth: RootClaims | null | undefined): boolean {
-  if (!auth) return false
-  return auth.role === 'root'
-    || (Array.isArray(auth.roles) && auth.roles.includes('root'))
-    || (Array.isArray(auth.permissions) && auth.permissions.includes('*'))
+  return isRootGrant(auth)
 }
 
 export function getAuthClaims(event: H3Event): AuthClaims | null {
